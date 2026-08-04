@@ -7,7 +7,7 @@
 Analyze YouTube trending videos using **Machine Learning**, **Interactive Visualizations**, and the **YouTube Data API**.
 
 <p>
-  <a href="YOUR_LIVE_DEMO_LINK">
+  <a href="https://yta-insightx-chintasankarraj.streamlit.app/">
     <img src="https://img.shields.io/badge/Live_Demo-Visit-success?style=for-the-badge"/>
   </a>
   <a href="https://github.com/chintasankarraj/YouTube-InsightX">
