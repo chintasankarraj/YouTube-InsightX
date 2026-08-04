@@ -30,33 +30,30 @@ Python • Streamlit • Machine Learning
 
 ### Dashboard
 
-![Dashboard](screenshots/Screenshot 2026-08-04 230001.png)
+![Dashboard](screenshots/dashboard1.png)
+![Dashboard](screenshots/dashboard2.png)
 
 ---
 
-### Forecast
+### Analytics
 
-![Forecast](images/forecast.png)
-
----
-
-### Rain Animation
-
-![Rain](images/rainanimation.png)
+![Analytics](screenshots/analytics.png)
 
 ---
 
-### 5Day Forecast
+### Prediction
 
-![Five Day Forecast](images/5dayforecast.png)
+![Prediction](screenshots/prediction.png)
+![Prediction](screenshots/prediction2.png)
 
 ---
 
-# 📸 Preview
+### AI Report
 
-> **Home Dashboard**
+![AI Report](screenshots/AIoverview.png)
 
-<img src="images/dashboard.png" width="100%">
+---
+
 
 ---
 
