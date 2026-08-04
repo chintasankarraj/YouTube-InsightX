@@ -26,6 +26,32 @@ Python • Streamlit • Machine Learning
 
 ---
 
+## 📸 Screenshots
+
+### Dashboard
+
+![Dashboard](images/dashboard.png)
+
+---
+
+### Forecast
+
+![Forecast](images/forecast.png)
+
+---
+
+### Rain Animation
+
+![Rain](images/rainanimation.png)
+
+---
+
+### 5Day Forecast
+
+![Five Day Forecast](images/5dayforecast.png)
+
+---
+
 # 📸 Preview
 
 > **Home Dashboard**
