@@ -47,6 +47,13 @@ Python • Streamlit • Machine Learning
 - 📱 Responsive Streamlit UI
 
 ---
+## 🚀 Highlights
+
+- 📊 Analyzes 50+ trending YouTube videos in real time
+- 🤖 Predicts growth potential using Machine Learning
+- 🌍 Supports multiple regions
+- 📈 Interactive analytics dashboard
+- ⚡ Built with Streamlit & Plotly
 
 # 🛠 Tech Stack
 
@@ -63,29 +70,52 @@ Python • Streamlit • Machine Learning
 
 # 🧠 Machine Learning
 
-The application predicts the growth potential of trending videos using a **Random Forest Classifier**.
+The project uses a Random Forest Classifier to estimate whether a trending video has high growth potential.
 
-### Features Used
+### Input Features
 
 - Video Age
 - Title Length
-- Title Word Count
-- Tag Count
+- Word Count
+- Number of Tags
+
+### Output
+
+- Growth Prediction (High / Low)
 
 ---
+# Architrcture
+
+YouTube Data API
+        │
+        ▼
+Data Collection
+        │
+        ▼
+Feature Engineering
+        │
+        ▼
+Random Forest Model
+        │
+        ▼
+Interactive Dashboard
 
 # 📂 Project Structure
 
 ```text
-YouTube-InsightX/
+YouTube-InsightX
 │
 ├── app.py
-├── model_utils.py
 ├── ui.py
+├── model_utils.py
 ├── requirements.txt
-├── assets/
-│   ├── css/
-│   └── images/
+│
+├── assets
+│   ├── css
+│   └── images
+│
+├── screenshots
+│
 └── README.md
 ```
 
@@ -133,3 +163,9 @@ https://www.linkedin.com/in/chintasankarraj/
 If you found this project helpful,
 
 ⭐ **Give this repository a Star!**
+
+## 🤝 Contributing
+
+Contributions, issues and feature requests are welcome.
+
+If you enjoyed this project, consider giving it a ⭐.
