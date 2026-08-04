@@ -30,7 +30,7 @@ Python • Streamlit • Machine Learning
 
 ### Dashboard
 
-![Dashboard](Screenshot 2026-08-04 225902.png)
+![Dashboard](screenshots/Screenshot 2026-08-04 230001.png)
 
 ---
 
