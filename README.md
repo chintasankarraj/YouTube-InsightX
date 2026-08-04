@@ -1,53 +1,125 @@
-📺 YouTube InsightX
+<div align="center">
 
-Real-time YouTube Trending Analytics Dashboard powered by the YouTube Data API, Machine Learning, and Streamlit.
+# 📺 YouTube InsightX
 
--------------------------------------------------
+### 🚀 Real-Time YouTube Trending Analytics Dashboard
 
-🚀 Live Demo
-<your Streamlit URL>
+Analyze YouTube trending videos using **Machine Learning**, **Interactive Visualizations**, and the **YouTube Data API**.
 
-📸 Screenshots
-(Home Dashboard)
-(Analytics)
-(AI Insights)
+<p>
+  <a href="YOUR_LIVE_DEMO_LINK">
+    <img src="https://img.shields.io/badge/Live_Demo-Visit-success?style=for-the-badge"/>
+  </a>
+  <a href="https://github.com/chintasankarraj/YouTube-InsightX">
+    <img src="https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github"/>
+  </a>
+</p>
 
-✨ Features
-• Live YouTube Trending Data
-• Multi-region Support
-• View Velocity Analysis
-• AI Growth Prediction
-• Interactive Charts
-• Download Analytics as CSV
-• Professional Dashboard UI
-• Direct YouTube Integration
+</div>
 
-🛠 Tech Stack
-• Python
-• Streamlit
-• Plotly
-• Scikit-Learn
-• Pandas
-• YouTube Data API v3
+---
 
-📊 Machine Learning
-Random Forest Classifier used to estimate growth potential using:
-• Video Age
-• Title Length
-• Word Count
-• Tag Count
+# 📸 Preview
 
-📂 Project Structure
-app.py
-ui.py
-model_utils.py
-assets
+> **Home Dashboard**
 
-⚙ Installation
-git clone ...
-cd Youtube_Trending_Analytics
+<img src="images/dashboard.png" width="100%">
+
+---
+
+# ✨ Features
+
+- 📈 Live Trending Video Analytics
+- 🌍 Multi-Region Support
+- ⚡ View Velocity Calculation
+- 🤖 Machine Learning Growth Prediction
+- 📊 Interactive Plotly Charts
+- 📥 Export Analytics to CSV
+- 🎯 KPI Dashboard
+- ▶️ Direct YouTube Links
+- 📱 Responsive Streamlit UI
+
+---
+
+# 🛠 Tech Stack
+
+| Category | Technologies |
+|-----------|--------------|
+| Language | Python |
+| Framework | Streamlit |
+| Visualization | Plotly |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas |
+| API | YouTube Data API v3 |
+
+---
+
+# 🧠 Machine Learning
+
+The application predicts the growth potential of trending videos using a **Random Forest Classifier**.
+
+### Features Used
+
+- Video Age
+- Title Length
+- Title Word Count
+- Tag Count
+
+---
+
+# 📂 Project Structure
+
+```text
+YouTube-InsightX/
+│
+├── app.py
+├── model_utils.py
+├── ui.py
+├── requirements.txt
+├── assets/
+│   ├── css/
+│   └── images/
+└── README.md
+```
+
+---
+
+# ⚙️ Installation
+
+```bash
+git clone https://github.com/chintasankarraj/YouTube-InsightX.git
+
+cd YouTube-InsightX
+
 pip install -r requirements.txt
-streamlit run app.py
 
-👨‍💻 Author
-Chintasankarraj
+streamlit run app.py
+```
+
+---
+
+# 🚀 Future Improvements
+
+- 🔹 Sentiment Analysis
+- 🔹 LLM-powered Video Insights
+- 🔹 User Authentication
+- 🔹 Historical Trend Analysis
+- 🔹 Deployment on Streamlit Cloud
+
+---
+
+# 👨‍💻 Author
+
+**Chinta Sankarraj**
+
+- 💼 LinkedIn
+- 💻 GitHub
+- 📧 Email
+
+---
+
+## ⭐ Support
+
+If you found this project helpful,
+
+⭐ **Give this repository a Star!**
