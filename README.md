@@ -110,11 +110,14 @@ streamlit run app.py
 
 # 👨‍💻 Author
 
-**Chinta Sankarraj**
+**Chintasankarraj**
 
-- 💼 LinkedIn
-- 💻 GitHub
-- 📧 Email
+GitHub:
+https://github.com/chintasankarraj
+
+LinkedIn:
+https://www.linkedin.com/in/chintasankarraj/
+
 
 ---
 
