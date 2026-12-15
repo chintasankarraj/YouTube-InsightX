@@ -259,6 +259,10 @@ Return ONLY valid JSON matching this schema:
       recommendations: (parsed.recommendations ?? []).slice(0, 4),
     };
 
+    if (reportCache.size >= 100) {
+      const oldestKey = reportCache.keys().next().value;
+      if (oldestKey) reportCache.delete(oldestKey);
+    }
     reportCache.set(cacheKey, {
       report,
       expiresAt: Date.now() + REPORT_CACHE_TTL_MS,

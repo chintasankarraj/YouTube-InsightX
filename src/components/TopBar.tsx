@@ -50,6 +50,17 @@ export function TopBar({
     () => false
   );
 
+  const formattedCompact =
+    isClient && fetchedAt
+      ? `${new Date(fetchedAt).toLocaleDateString([], {
+          day: "2-digit",
+          month: "short",
+        })} • ${new Date(fetchedAt).toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        })}`
+      : "-- --- • --:--";
+
   const formattedTimestamp =
     isClient && fetchedAt
       ? `${new Date(fetchedAt).toLocaleDateString([], {
@@ -131,7 +142,7 @@ export function TopBar({
             </select>
           </div>
 
-          <div className="hidden items-center gap-2 whitespace-nowrap rounded-xl border border-white/10 bg-slate-900/60 px-2.5 py-1.5 text-[11px] text-slate-400 xl:flex">
+          <div className="hidden items-center gap-2 whitespace-nowrap rounded-xl border border-white/10 bg-slate-900/60 px-2.5 py-1.5 text-[11px] text-slate-400 md:flex">
             <span
               className={cn(
                 "h-2 w-2 rounded-full",
@@ -142,7 +153,8 @@ export function TopBar({
                   : "bg-emerald-400"
               )}
             />
-            <span className="font-mono-num">{formattedTimestamp}</span>
+            <span className="font-mono-num xl:hidden">{formattedCompact}</span>
+            <span className="font-mono-num hidden xl:inline">{formattedTimestamp}</span>
           </div>
 
           <button

@@ -14,10 +14,29 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+  ? `https://${process.env.VERCEL_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "YouTube InsightX — Real-Time Trending Analytics & Virality Intelligence",
   description:
-    "Live YouTube trending intelligence powered by YouTube Data API v3, Random Forest growth predictions, and AI-driven creator insights.",
+    "Live YouTube trending intelligence across 33 global markets powered by YouTube Data API v3, 200-tree Random Forest virality predictions, and Gemini AI strategy.",
+  openGraph: {
+    title: "YouTube InsightX — Trending Analytics & AI Strategy",
+    description:
+      "Real-time YouTube trending analytics, velocity tracking, Random Forest virality prediction, and Gemini AI creator insights across 33 markets.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "YouTube InsightX — Trending Analytics & AI Strategy",
+    description:
+      "Real-time YouTube trending intelligence powered by Gemini AI & Random Forest virality scoring.",
+  },
 };
 
 export default function RootLayout({

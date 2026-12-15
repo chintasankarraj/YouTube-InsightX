@@ -48,16 +48,16 @@ export function GrowthTab({ videos, onSelectVideo }: GrowthTabProps) {
       .map((v) => ({
         ...v,
         shortTitle:
-          v.title.length > 34 ? `${v.title.slice(0, 34).trim()}...` : v.title,
+          v.title.length > 26 ? `${v.title.slice(0, 26).trim()}...` : v.title,
       }));
   }, [videos]);
 
   const maxVel = top10[0]?.viewVelocity || 1;
 
   return (
-    <div className="animate-panel space-y-6">
+    <div className="animate-panel w-full min-w-0 space-y-6">
       {/* Horizontal Bar Chart */}
-      <div className="glass-card rounded-2xl p-5">
+      <div className="glass-card w-full min-w-0 rounded-2xl p-5">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
             <h3 className="flex items-center gap-2 text-base font-semibold text-white">
@@ -88,7 +88,7 @@ export function GrowthTab({ videos, onSelectVideo }: GrowthTabProps) {
               <YAxis
                 type="category"
                 dataKey="shortTitle"
-                width={210}
+                width={165}
                 tick={{ fill: "#e2e8f0", fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
@@ -108,7 +108,7 @@ export function GrowthTab({ videos, onSelectVideo }: GrowthTabProps) {
       </div>
 
       {/* Leaderboard Table */}
-      <div className="glass-card overflow-hidden rounded-2xl">
+      <div className="glass-card w-full min-w-0 overflow-hidden rounded-2xl">
         <div className="border-b border-white/10 px-5 py-4">
           <h3 className="text-base font-semibold text-white">
             Velocity Leaderboard

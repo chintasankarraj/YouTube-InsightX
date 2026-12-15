@@ -173,7 +173,7 @@ export function PredictionsTab({
                   Random Forest Confidence Distribution
                 </h3>
                 <p className="text-xs text-slate-400">
-                  {modelMetadata.nEstimators} decision trees scoring High vs. Low virality
+                  {modelMetadata.nEstimators} decision trees • strict top-10% viral engagement calibration (compare relative scores)
                 </p>
               </div>
 
@@ -388,7 +388,7 @@ export function PredictionsTab({
       </div>
 
       {/* Full Predictions Table */}
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0c1220]/90">
+      <div className="glass-card w-full min-w-0 overflow-hidden rounded-2xl">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
           <h3 className="text-base font-semibold text-white">
             Video-Level ML Virality Predictions

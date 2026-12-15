@@ -72,6 +72,7 @@ export default async function HomePage({
       initialReport={initialReport}
       modelMetadata={MODEL_METADATA}
       initialTab={initialTab}
+      initialMaxResults={maxResults}
       initialRegionSource={resolved.source}
       initialAutoSource={resolved.autoSource}
       detectedRegion={resolved.detectedRegion}

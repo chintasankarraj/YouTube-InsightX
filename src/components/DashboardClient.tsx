@@ -104,10 +104,16 @@ interface DashboardClientProps {
   initialReport: AIReport | null;
   modelMetadata: ModelMetadata;
   initialTab?: NavTabId;
+  initialMaxResults?: number;
   initialRegionSource?: RegionSource;
   initialAutoSource?: "geo" | "timezone" | "locale" | "default";
   detectedRegion?: RegionCode;
   initialError?: string | null;
+}
+
+function normalizeSampleSize(val: number): number {
+  const allowed = [15, 25, 35, 50];
+  return allowed.includes(val) ? val : 50;
 }
 
 export function DashboardClient({
@@ -115,6 +121,7 @@ export function DashboardClient({
   initialReport,
   modelMetadata,
   initialTab = "overview",
+  initialMaxResults = 50,
   initialRegionSource = "default",
   initialAutoSource = "default",
   detectedRegion = "IN",
@@ -148,7 +155,7 @@ export function DashboardClient({
   const [regionSource, setRegionSource] =
     useState<RegionSource>(initialRegionSource);
   const [maxResults, setMaxResults] = useState<number>(
-    initialData?.summary.totalVideos ?? 50
+    normalizeSampleSize(initialMaxResults)
   );
   const [loading, setLoading] = useState(false);
   const [insightsLoading, setInsightsLoading] = useState(false);
@@ -479,7 +486,7 @@ export function DashboardClient({
         onResetAutoRegion={handleResetAutoRegion}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden">
         <TopBar
           pageTitle={pageMeta.title}
           pageSubtitle={pageMeta.subtitle}
@@ -496,7 +503,7 @@ export function DashboardClient({
           canExport={Boolean(filteredVideos.length)}
         />
 
-        <main className="relative mx-auto w-full max-w-[1320px] flex-1 space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        <main className="relative mx-auto w-full min-w-0 max-w-[1320px] flex-1 space-y-6 overflow-x-hidden px-4 py-6 sm:px-6 lg:px-8">
           {/* Top loading bar when switching region / refreshing */}
           {loading && data && (
             <div className="fixed inset-x-0 top-0 z-50 h-0.5 overflow-hidden bg-slate-900">
@@ -505,14 +512,24 @@ export function DashboardClient({
           )}
           {/* Error Banner */}
           {error && (
-            <div className="flex items-start gap-3 rounded-2xl border border-rose-500/35 bg-rose-950/35 p-4 text-sm text-rose-200">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
-              <div>
-                <p className="font-semibold text-white">
-                  Could not fetch YouTube Trending data
-                </p>
-                <p className="mt-1 text-xs text-rose-200/80">{error}</p>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-500/35 bg-rose-950/35 p-4 text-sm text-rose-200">
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
+                <div>
+                  <p className="font-semibold text-white">
+                    Could not fetch YouTube Trending data
+                  </p>
+                  <p className="mt-1 text-xs text-rose-200/80">{error}</p>
+                </div>
               </div>
+              <button
+                type="button"
+                onClick={handleRefresh}
+                disabled={loading}
+                className="rounded-xl border border-rose-400/35 bg-rose-500/20 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-500/35 disabled:opacity-50"
+              >
+                {loading ? "Retrying..." : "Retry Sync"}
+              </button>
             </div>
           )}
 
@@ -538,6 +555,7 @@ export function DashboardClient({
                     summary={data.summary}
                     videos={data.videos}
                     report={report}
+                    insightsLoading={insightsLoading}
                     modelMetadata={modelMetadata}
                     onNavigate={handleSelectTab}
                     onSelectVideo={setSelectedVideo}

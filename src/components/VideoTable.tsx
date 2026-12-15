@@ -20,7 +20,7 @@ export function VideoTable({
   onSelectVideo,
 }: VideoTableProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0c1220]/90">
+    <div className="glass-card w-full min-w-0 overflow-hidden rounded-2xl">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-white/10 bg-slate-950/70 text-[11px] uppercase tracking-wider text-slate-400">

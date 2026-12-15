@@ -31,6 +31,7 @@ interface OverviewTabProps {
   summary: TrendingSummary;
   videos: TrendingVideo[];
   report: AIReport | null;
+  insightsLoading?: boolean;
   modelMetadata: ModelMetadata;
   onNavigate: (tab: NavTabId) => void;
   onSelectVideo: (video: TrendingVideo) => void;
@@ -72,6 +73,7 @@ export function OverviewTab({
   summary,
   videos,
   report,
+  insightsLoading = false,
   modelMetadata,
   onNavigate,
   onSelectVideo,
@@ -113,9 +115,11 @@ export function OverviewTab({
           <div className="relative">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/15 px-3 py-1 text-xs font-semibold text-blue-200 shadow-sm shadow-blue-950/50">
-                <Bot className="h-3.5 w-3.5 text-blue-300" />
+                <Bot className={cn("h-3.5 w-3.5 text-blue-300", insightsLoading && "animate-pulse")} />
                 <span>
-                  {report?.source === "gemini"
+                  {insightsLoading
+                    ? "Updating Gemini Brief..."
+                    : report?.source === "gemini"
                     ? "Gemini AI Executive Brief"
                     : "Live Trend Intelligence"}
                 </span>
