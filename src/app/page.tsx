@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import { DashboardClient } from "@/components/DashboardClient";
 import type { NavTabId } from "@/components/Sidebar";
 import { fetchTrendingData } from "@/lib/youtube";
-import { buildAnalyticalReport } from "@/lib/insights";
+import { generateAIReport } from "@/lib/insights";
 import { MODEL_METADATA } from "@/lib/ml/predict";
 import {
   REGION_COOKIE_NAME,
@@ -57,7 +57,7 @@ export default async function HomePage({
 
   try {
     initialData = await fetchTrendingData(resolved.region, maxResults);
-    initialReport = buildAnalyticalReport(
+    initialReport = await generateAIReport(
       initialData.summary,
       initialData.videos
     );

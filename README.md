@@ -19,7 +19,7 @@
 YouTube InsightX has been rebuilt from a Streamlit prototype into a **Vercel-native Next.js 16 (App Router) intelligence workspace** with zero separate Python backend required:
 
 - **Intelligence Overview Hub:** Land directly on KPI Bento metrics (including circular Trend Momentum dial & 3-tier velocity breakdown), Live Trend Brief, `#1` Chart Leader / Fastest Breakout spotlight, Category Dominance donut, Top 5 Fastest Growing videos, ML Feature Drivers, and Trending Topic Pulse.
-- **AI Strategy Report:** Powered by **Gemini 2.5 Flash** when `GEMINI_API_KEY` is configured, with a built-in deterministic analytical report fallback, Viral DNA benchmarks (Top 20% vs. chart average), clickable topic clusters, and one-click Markdown brief export.
+- **AI Strategy Report:** Powered by **Gemini 3.5 Flash Lite** when `GEMINI_API_KEY` is configured, with a built-in deterministic analytical report fallback, Viral DNA benchmarks (Top 20% vs. chart average), clickable topic clusters, and one-click Markdown brief export.
 - **Deep Analytics:** Interactive Recharts visualizations for View Velocity Distribution, Upload Age vs. Views Reach scatter, Category Share & Velocity, and Top Dominating Channels.
 - **ML Virality Lab (Zero Python Runtime):** 200-tree `RandomForestClassifier` + `StandardScaler` exported to `src/lib/ml/rf_model.json` for exact sub-millisecond TypeScript inference (`predictGrowth`), complete with tree-split feature importance weights, searchable/filterable predictions table, and a live debounced Title & Metadata Simulator.
 - **33 Global Markets + Zero-Permission Auto-Location:** Automatic region resolution (`URL ?region=` → saved preference cookie → Vercel edge geo header `x-vercel-ip-country` → browser timezone → `Accept-Language`) with one-click `Reset to Auto` and a **Cross-Market Compare** modal.
@@ -36,7 +36,7 @@ YouTube InsightX has been rebuilt from a Streamlit prototype into a **Vercel-nat
 | Charts | Recharts 3 |
 | Data Source | YouTube Data API v3 (`videos.list` with IPv4 retry fallback) |
 | ML Inference | 200-tree Random Forest exported to JSON + pure TypeScript inference |
-| AI Insights | Gemini 2.5 Flash REST API (with deterministic fallback) |
+| AI Insights | Gemini 3.5 Flash Lite REST API (with deterministic fallback) |
 | Hosting | Vercel |
 
 ---
@@ -105,7 +105,7 @@ Open [http://localhost:3000](http://localhost:3000).
 1. Import **chintasankarraj/YouTube-InsightX** in [Vercel](https://vercel.com/new).
 2. Add **Environment Variables** in Project Settings:
    - `YOUTUBE_API_KEY` *(required)*
-   - `GEMINI_API_KEY` *(optional — enables live Gemini 2.5 Flash AI reports)*
+   - `GEMINI_API_KEY` *(optional — enables live Gemini 3.5 Flash Lite AI reports)*
 3. Click **Deploy** (Next.js App Router is auto-detected from the repository root).
 
 ---

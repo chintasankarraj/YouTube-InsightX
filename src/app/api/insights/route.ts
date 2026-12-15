@@ -7,6 +7,7 @@ export async function POST(req: NextRequest) {
     const body = (await req.json()) as {
       summary?: TrendingSummary;
       videos?: TrendingVideo[];
+      force?: boolean;
     };
 
     if (
@@ -21,7 +22,9 @@ export async function POST(req: NextRequest) {
     }
 
     const videos = body.videos.slice(0, 50);
-    const report = await generateAIReport(body.summary, videos);
+    const report = await generateAIReport(body.summary, videos, {
+      force: Boolean(body.force),
+    });
     return NextResponse.json(report);
   } catch {
     return NextResponse.json(

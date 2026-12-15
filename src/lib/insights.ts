@@ -1,3 +1,4 @@
+import https from "node:https";
 import type { AIReport, TrendingSummary, TrendingVideo } from "@/lib/types";
 
 function formatCompact(n: number): string {
@@ -85,13 +86,107 @@ export function buildAnalyticalReport(
   };
 }
 
+const REPORT_CACHE_TTL_MS = 5 * 60 * 1000;
+const reportCache = new Map<string, { report: AIReport; expiresAt: number }>();
+const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest"];
+
+interface GeminiPayload {
+  candidates?: Array<{
+    content?: { parts?: Array<{ text?: string }> };
+  }>;
+}
+
+function httpsPostJson(
+  urlString: string,
+  bodyString: string
+): Promise<{ status: number; payload: GeminiPayload }> {
+  return new Promise((resolve, reject) => {
+    const u = new URL(urlString);
+    const req = https.request(
+      {
+        hostname: u.hostname,
+        path: `${u.pathname}${u.search}`,
+        method: "POST",
+        family: 4,
+        timeout: 12_000,
+        headers: {
+          "Content-Type": "application/json",
+          "Content-Length": Buffer.byteLength(bodyString),
+          Connection: "close",
+        },
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on("data", (c: Buffer) => chunks.push(c));
+        res.on("end", () => {
+          try {
+            const raw = Buffer.concat(chunks).toString("utf-8");
+            const payload = JSON.parse(raw) as GeminiPayload;
+            resolve({ status: res.statusCode ?? 500, payload });
+          } catch (e) {
+            reject(e);
+          }
+        });
+      }
+    );
+    req.on("timeout", () => req.destroy(new Error("Gemini request timed out.")));
+    req.on("error", reject);
+    req.write(bodyString);
+    req.end();
+  });
+}
+
+async function callGeminiModel(
+  model: string,
+  apiKey: string,
+  prompt: string
+): Promise<GeminiPayload | null> {
+  const urlString = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+    apiKey
+  )}`;
+  const bodyString = JSON.stringify({
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: {
+      responseMimeType: "application/json",
+      temperature: 0.4,
+    },
+  });
+
+  try {
+    const res = await fetch(urlString, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(12_000),
+      body: bodyString,
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as GeminiPayload;
+  } catch {
+    try {
+      const { status, payload } = await httpsPostJson(urlString, bodyString);
+      return status >= 200 && status < 300 ? payload : null;
+    } catch {
+      return null;
+    }
+  }
+}
+
 export async function generateAIReport(
   summary: TrendingSummary,
-  videos: TrendingVideo[]
+  videos: TrendingVideo[],
+  options?: { force?: boolean }
 ): Promise<AIReport> {
   const geminiKey = process.env.GEMINI_API_KEY;
   if (!geminiKey) {
     return buildAnalyticalReport(summary, videos);
+  }
+
+  const cacheKey = `${summary.region}:${videos[0]?.videoId ?? "none"}`;
+  if (!options?.force) {
+    const cached = reportCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) {
+      return cached.report;
+    }
   }
 
   try {
@@ -134,33 +229,13 @@ Return ONLY valid JSON matching this schema:
   ]
 }`;
 
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-        geminiKey
-      )}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            temperature: 0.4,
-          },
-        }),
-      }
-    );
-
-    if (!res.ok) {
-      return buildAnalyticalReport(summary, videos);
+    let payload: GeminiPayload | null = null;
+    for (const model of GEMINI_MODELS) {
+      payload = await callGeminiModel(model, geminiKey, prompt);
+      if (payload?.candidates?.[0]?.content?.parts?.[0]?.text) break;
     }
 
-    const payload = (await res.json()) as {
-      candidates?: Array<{
-        content?: { parts?: Array<{ text?: string }> };
-      }>;
-    };
-    const rawText = payload.candidates?.[0]?.content?.parts?.[0]?.text;
+    const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!rawText) {
       return buildAnalyticalReport(summary, videos);
     }
@@ -174,7 +249,7 @@ Return ONLY valid JSON matching this schema:
       return buildAnalyticalReport(summary, videos);
     }
 
-    return {
+    const report: AIReport = {
       source: "gemini",
       generatedAt: new Date().toISOString(),
       headline: parsed.headline,
@@ -183,6 +258,13 @@ Return ONLY valid JSON matching this schema:
       keyFindings: parsed.keyFindings.slice(0, 5),
       recommendations: (parsed.recommendations ?? []).slice(0, 4),
     };
+
+    reportCache.set(cacheKey, {
+      report,
+      expiresAt: Date.now() + REPORT_CACHE_TTL_MS,
+    });
+
+    return report;
   } catch {
     return buildAnalyticalReport(summary, videos);
   }

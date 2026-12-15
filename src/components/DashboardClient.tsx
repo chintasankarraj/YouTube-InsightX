@@ -218,25 +218,29 @@ export function DashboardClient({
     };
   }, []);
 
-  const fetchInsights = useCallback(async (payload: TrendingResponse) => {
-    setInsightsLoading(true);
-    try {
-      const res = await fetch("/api/insights", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          summary: payload.summary,
-          videos: payload.videos,
-        }),
-      });
-      if (res.ok) {
-        const nextReport = (await res.json()) as AIReport;
-        setReport(nextReport);
+  const fetchInsights = useCallback(
+    async (payload: TrendingResponse, force = false) => {
+      setInsightsLoading(true);
+      try {
+        const res = await fetch("/api/insights", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            summary: payload.summary,
+            videos: payload.videos,
+            force,
+          }),
+        });
+        if (res.ok) {
+          const nextReport = (await res.json()) as AIReport;
+          setReport(nextReport);
+        }
+      } finally {
+        setInsightsLoading(false);
       }
-    } finally {
-      setInsightsLoading(false);
-    }
-  }, []);
+    },
+    []
+  );
 
   const loadTrending = useCallback(
     async (nextRegion: RegionCode, nextMax: number, fresh = false) => {
@@ -551,7 +555,7 @@ export function DashboardClient({
                   videos={data.videos}
                   report={report}
                   loading={insightsLoading}
-                  onRegenerate={() => void fetchInsights(data)}
+                  onRegenerate={() => void fetchInsights(data, true)}
                   onFilterKeyword={(kw) => {
                     setSearchQuery(kw);
                     handleSelectTab("videos");
